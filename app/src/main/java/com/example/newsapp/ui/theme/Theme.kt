@@ -11,35 +11,28 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
+// Phối màu cho chế độ Tối (Dark mode) trong Compose
 private val DarkColorScheme = darkColorScheme(
     primary = Purple80,
     secondary = PurpleGrey80,
     tertiary = Pink80
 )
 
+// Phối màu cho chế độ Sáng (Light mode) trong Compose
 private val LightColorScheme = lightColorScheme(
     primary = Purple40,
     secondary = PurpleGrey40,
     tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
 )
 
+// Composable Theme bọc ngoài giao diện Jetpack Compose của ứng dụng
 @Composable
 fun NewsAppTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    darkTheme: Boolean = isSystemInDarkTheme(), // Tự động phát hiện theme hệ thống
+    dynamicColor: Boolean = true, // Hỗ trợ Dynamic Color (Material You) trên Android 12 trở lên
     content: @Composable () -> Unit
 ) {
+    // Xác định bộ màu dựa trên phiên bản Android và chế độ sáng/tối
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
@@ -50,6 +43,7 @@ fun NewsAppTheme(
         else -> LightColorScheme
     }
 
+    // Áp dụng MaterialTheme cho toàn bộ nội dung content
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
