@@ -47,4 +47,32 @@
     <color name="download_badge_jpg_text">#0369A1</color>
     <color name="download_nav_pill_bg">#DCFCE7</color>
     <color name="download_bg_gray">#F6F8F7</color>
+
+    <!-- Settings Screen Colors -->
+    <color name="settings_bg">#F6F8F7</color>
+    <color name="settings_card_bg">#FFFFFF</color>
+    <color name="settings_card_stroke">#EEF2F6</color>
+    <color name="settings_divider">#F1F5F9</color>
+    <color name="settings_section_title">#0F5132</color>
+    <color name="settings_theme_selected_bg">#E6F4EC</color>
+    <color name="settings_theme_selected_stroke">#0F5132</color>
+    <color name="settings_theme_unselected_bg">#FFFFFF</color>
+    <color name="settings_theme_unselected_stroke">#E2E8F0</color>
+    <color name="settings_icon_purple_bg">#F3E8FF</color>
+    <color name="settings_icon_purple_tint">#7C3AED</color>
+    <color name="settings_icon_blue_bg">#E8F1FD</color>
+    <color name="settings_icon_blue_tint">#2563EB</color>
+    <color name="settings_icon_green_bg">#E6F4EC</color>
+    <color name="settings_icon_green_tint">#15803D</color>
+    <color name="settings_icon_amber_bg">#FEF3C7</color>
+    <color name="settings_icon_amber_tint">#D97706</color>
+    <color name="settings_icon_red_bg">#FEE2E2</color>
+    <color name="settings_icon_red_tint">#DC2626</color>
+    <color name="settings_icon_gray_bg">#F1F5F9</color>
+    <color name="settings_icon_gray_tint">#475569</color>
+    <color name="settings_pill_green_bg">#E6F4EC</color>
+    <color name="settings_pill_green_text">#0F5132</color>
+    <color name="settings_pill_gray_bg">#F1F5F9</color>
+    <color name="settings_pill_gray_text">#475569</color>
+    <color name="settings_switch_track_off">#CBD5E1</color>
 </resources>
