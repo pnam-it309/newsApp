@@ -19,6 +19,7 @@ import com.example.newsapp.databinding.ItemDownloadHeaderCompletedBinding
 import com.example.newsapp.ui.base.BaseActivity
 import com.example.newsapp.ui.detail.ArticleDetailActivity
 import com.example.newsapp.ui.main.MainActivity
+import com.example.newsapp.ui.settings.SettingsActivity
 import kotlinx.coroutines.launch
 
 class DownloadsActivity :
@@ -181,14 +182,9 @@ class DownloadsActivity :
             // Bấm tab Downloads: cuộn mượt RecyclerView lên đỉnh trang
             tabDownloads.setOnClickListener { binding.rvDownloads.smoothScrollToPosition(0) }
 
-            // Bấm tab Settings: hiển thị thông báo tạm thời
+            // Bấm tab Settings: mở màn hình Cài đặt (SettingsActivity)
             tabSettings.setOnClickListener {
-                Toast.makeText(
-                        this@DownloadsActivity,
-                        getString(R.string.downloads_settings_tab_selected),
-                        Toast.LENGTH_SHORT,
-                    )
-                    .show()
+                startActivity(Intent(this@DownloadsActivity, SettingsActivity::class.java))
             }
         }
     }
