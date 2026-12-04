@@ -19,6 +19,7 @@ import com.example.newsapp.databinding.ItemDownloadHeaderCompletedBinding
 import com.example.newsapp.ui.base.BaseActivity
 import com.example.newsapp.ui.detail.ArticleDetailActivity
 import com.example.newsapp.ui.main.MainActivity
+import com.example.newsapp.ui.settings.SettingsActivity
 import kotlinx.coroutines.launch
 
 // Activity quản lý màn hình tải xuống, kế thừa BaseActivity để tự động ẩn thanh hệ thống (Full screen)
@@ -177,8 +178,7 @@ class DownloadsActivity :
 
             // Hiển thị thông báo khi nhấn vào tab Cài đặt
             tabSettings.setOnClickListener {
-                Toast.makeText(this@DownloadsActivity, getString(R.string.downloads_settings_tab_selected), Toast.LENGTH_SHORT)
-                    .show()
+                startActivity(Intent(this@DownloadsActivity, SettingsActivity::class.java))
             }
         }
     }

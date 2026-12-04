@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Mode Core Overrides -->
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_dark">#F1F5F9</color>
+    <color name="text_secondary">#CBD5E1</color>
+    <color name="text_muted">#94A3B8</color>
+    <color name="bg_light">#0F172A</color>
+    <color name="bg_input">#1E293B</color>
+    <color name="divider_line">#334155</color>
+    <color name="download_bg_gray">#0F172A</color>
+
+    <!-- Settings Screen Dark Colors -->
+    <color name="settings_bg">#0F172A</color>
+    <color name="settings_card_bg">#1E293B</color>
+    <color name="settings_card_stroke">#334155</color>
+    <color name="settings_divider">#334155</color>
+    <color name="settings_section_title">#86EFAC</color>
+    <color name="settings_theme_selected_bg">#133827</color>
+    <color name="settings_theme_selected_stroke">#22C55E</color>
+    <color name="settings_theme_unselected_bg">#1E293B</color>
+    <color name="settings_theme_unselected_stroke">#334155</color>
+    <color name="settings_icon_purple_bg">#2E1065</color>
+    <color name="settings_icon_purple_tint">#C4B5FD</color>
+    <color name="settings_icon_blue_bg">#172554</color>
+    <color name="settings_icon_blue_tint">#93C5FD</color>
+    <color name="settings_icon_green_bg">#052E16</color>
+    <color name="settings_icon_green_tint">#4ADE80</color>
+    <color name="settings_icon_amber_bg">#451A03</color>
+    <color name="settings_icon_amber_tint">#FCD34D</color>
+    <color name="settings_icon_red_bg">#450A0A</color>
+    <color name="settings_icon_red_tint">#FCA5A5</color>
+    <color name="settings_icon_gray_bg">#334155</color>
+    <color name="settings_icon_gray_tint">#CBD5E1</color>
+    <color name="settings_pill_green_bg">#133827</color>
+    <color name="settings_pill_green_text">#86EFAC</color>
+    <color name="settings_pill_gray_bg">#334155</color>
+    <color name="settings_pill_gray_text">#E2E8F0</color>
+    <color name="settings_switch_track_off">#475569</color>
+</resources>

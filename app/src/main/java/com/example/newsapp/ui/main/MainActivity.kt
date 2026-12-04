@@ -20,6 +20,9 @@ import com.example.newsapp.ui.base.BaseActivity
 import com.example.newsapp.ui.detail.ArticleDetailActivity
 import com.example.newsapp.ui.downloads.DownloadsActivity
 import com.example.newsapp.ui.entity.Article
+import com.example.newsapp.ui.settings.AppThemeMode
+import com.example.newsapp.ui.settings.SettingsActivity
+import com.example.newsapp.ui.settings.SettingsRepositoryImpl
 import kotlinx.coroutines.launch
 
 class MainActivity : BaseActivity<ActivityHomeBinding>(ActivityHomeBinding::inflate) {
@@ -156,12 +159,17 @@ class MainActivity : BaseActivity<ActivityHomeBinding>(ActivityHomeBinding::infl
         }
     }
 
+    // Cài đặt nút chuyển đổi Theme Dark / Light mode (đồng bộ lưu với Settings)
     private fun setupThemeToggle() {
+        val settingsRepository = SettingsRepositoryImpl(this)
         binding.includedHeaderBar.btnThemeToggle.setOnClickListener {
-            val isNight = AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_YES
-            val newMode = if (isNight) AppCompatDelegate.MODE_NIGHT_NO else AppCompatDelegate.MODE_NIGHT_YES
-            AppCompatDelegate.setDefaultNightMode(newMode)
-            val msgResId = if (isNight) R.string.msg_light_mode_enabled else R.string.msg_dark_mode_enabled
+            val isNight =
+                AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_YES
+            val newTheme = if (isNight) AppThemeMode.LIGHT else AppThemeMode.DARK
+            settingsRepository.setThemeMode(newTheme)
+            AppCompatDelegate.setDefaultNightMode(newTheme.nightMode)
+            val msgResId =
+                if (isNight) R.string.msg_light_mode_enabled else R.string.msg_dark_mode_enabled
             Toast.makeText(this, getString(msgResId), Toast.LENGTH_SHORT).show()
         }
     }
@@ -171,8 +179,9 @@ class MainActivity : BaseActivity<ActivityHomeBinding>(ActivityHomeBinding::infl
             btnNavSaved.setOnClickListener {
                 startActivity(Intent(this@MainActivity, DownloadsActivity::class.java))
             }
+            // Mở màn hình Cài đặt (SettingsActivity)
             btnNavProfile.setOnClickListener {
-                Toast.makeText(this@MainActivity, getString(R.string.nav_profile), Toast.LENGTH_SHORT).show()
+                startActivity(Intent(this@MainActivity, SettingsActivity::class.java))
             }
         }
     }

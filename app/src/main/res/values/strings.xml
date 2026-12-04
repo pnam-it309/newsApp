@@ -117,4 +117,57 @@
     <string name="downloads_time_format">• %1$s</string>
     <string name="news_stories_count_format">%1$d Stories</string>
     <string name="downloads_empty_text">Chưa có bài viết tải xuống nào.\nBạn có thể lưu bài viết bất kỳ để đọc ngoại tuyến.</string>
+
+    <!-- Settings Screen Strings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_appearance">APPEARANCE</string>
+    <string name="settings_app_theme_title">App theme</string>
+    <string name="settings_app_theme_subtitle">Choose how NewsFlash looks</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_text_size_title">Text size</string>
+    <string name="settings_text_size_subtitle">Adjust reading and interface text</string>
+    <string name="settings_text_size_a">A</string>
+    <string name="settings_text_size_small">Small</string>
+    <string name="settings_text_size_default">Default</string>
+    <string name="settings_text_size_large">Large</string>
+
+    <string name="settings_section_network_downloads">NETWORK &amp; DOWNLOADS</string>
+    <string name="settings_wifi_only_title">Download over Wi-Fi only</string>
+    <string name="settings_wifi_only_subtitle">Avoid mobile data charges</string>
+    <string name="settings_max_downloads_title">Max concurrent downloads</string>
+    <string name="settings_max_downloads_subtitle">Number of files downloaded at once</string>
+    <string name="settings_max_downloads_files_format">%1$d files</string>
+    <string name="settings_max_downloads_file_singular">1 file</string>
+    <string name="settings_storage_location_title">Storage location</string>
+    <string name="settings_storage_internal">Internal storage</string>
+    <string name="settings_storage_external">App external storage</string>
+    <string name="settings_storage_location_format">%1$s · %2$.1f GB available</string>
+
+    <string name="settings_section_notifications">NOTIFICATIONS</string>
+    <string name="settings_breaking_alerts_title">Breaking news alerts</string>
+    <string name="settings_breaking_alerts_subtitle">Get notified about important stories</string>
+
+    <string name="settings_section_about">ABOUT</string>
+    <string name="settings_app_version_title">App version</string>
+    <string name="settings_app_version_subtitle">NewsFlash for Android</string>
+    <string name="settings_terms_title">Terms of Service</string>
+    <string name="settings_privacy_title">Privacy Policy</string>
+    <string name="settings_footer_tagline">News that moves with the world.</string>
+
+    <!-- Settings Dialogs & Feedback -->
+    <string name="settings_dialog_max_downloads_title">Max concurrent downloads</string>
+    <string name="settings_dialog_storage_title">Choose storage location</string>
+    <string name="settings_dialog_ok">OK</string>
+    <string name="settings_terms_content">By using NewsFlash, you agree to use the application solely for personal, non-commercial news reading. All articles and media remain the property of their respective publishers. Offline downloads are stored locally on your device for personal reading convenience.</string>
+    <string name="settings_privacy_content">NewsFlash respects your privacy. Your reading preferences, bookmarks, and offline downloads are stored locally on your device. We do not collect or share personal identification data with third parties.</string>
+    <string name="settings_msg_theme_updated">Theme updated to %1$s</string>
+    <string name="settings_msg_text_size_updated">Text size set to %1$s</string>
+    <string name="settings_msg_wifi_only_enabled">Downloads restricted to Wi-Fi only</string>
+    <string name="settings_msg_wifi_only_disabled">Downloads allowed on mobile data &amp; Wi-Fi</string>
+    <string name="settings_msg_max_downloads_updated">Max concurrent downloads set to %1$s</string>
+    <string name="settings_msg_storage_updated">Storage location set to %1$s</string>
+    <string name="settings_msg_alerts_enabled">Breaking news alerts enabled</string>
+    <string name="settings_msg_alerts_disabled">Breaking news alerts disabled</string>
 </resources>
