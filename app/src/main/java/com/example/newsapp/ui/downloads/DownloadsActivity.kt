@@ -20,22 +20,30 @@ import com.example.newsapp.ui.base.BaseActivity
 import com.example.newsapp.ui.detail.ArticleDetailActivity
 import kotlinx.coroutines.launch
 
+// Activity quản lý màn hình tải xuống, kế thừa BaseActivity để tự động ẩn thanh hệ thống (Full screen)
 class DownloadsActivity :
     BaseActivity<ActivityDownloadsBinding>(ActivityDownloadsBinding::inflate) {
 
+    // ViewModel quản lý trạng thái và dữ liệu của màn hình
     private val viewModel: DownloadsViewModel by viewModels()
 
+    // ViewBinding cho tiêu đề của phần "Đang tải"
     private val activeHeaderBinding by lazy {
         ItemDownloadHeaderActiveBinding.inflate(layoutInflater)
     }
 
+    // ViewBinding cho tiêu đề của phần "Đã tải xong"
     private val completedHeaderBinding by lazy {
         ItemDownloadHeaderCompletedBinding.inflate(layoutInflater)
     }
 
+    // Adapter con hiển thị tiêu đề tĩnh của phần Đang tải
     private val activeHeaderAdapter by lazy { SingleViewAdapter(activeHeaderBinding.root) }
+
+    // Adapter con hiển thị tiêu đề tĩnh của phần Đã tải xong
     private val completedHeaderAdapter by lazy { SingleViewAdapter(completedHeaderBinding.root) }
 
+    // Adapter hiển thị danh sách các bài viết đang tải kèm sự kiện bấm Tạm dừng / Hủy
     private val activeAdapter by lazy {
         DownloadsAdapter().apply {
             setOnPauseClickListener { item -> viewModel.toggleItemPause(item.id) }
@@ -43,6 +51,7 @@ class DownloadsActivity :
         }
     }
 
+    // Adapter hiển thị danh sách các bài viết đã tải xong kèm sự kiện click mở bài / xóa
     private val completedAdapter by lazy {
         DownloadsAdapter().apply {
             setOnItemClickListener { item -> viewModel.onCompletedItemClicked(item.id) }
@@ -53,12 +62,20 @@ class DownloadsActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // Thiết lập RecyclerView với ConcatAdapter
         setupRecyclerView()
+
+        // Gắn sự kiện click cho các nút bấm tĩnh
         setupListeners()
+
+        // Thiết lập sự kiện điều hướng cho thanh Bottom Navigation
         setupBottomNav()
+
+        // Lắng nghe luồng dữ liệu từ ViewModel
         observeUiState()
     }
 
+    // Ghép 4 adapter con thành 1 luồng cuộn duy nhất qua ConcatAdapter (không dùng NestedScrollView)
     private fun setupRecyclerView() {
         val concatAdapter = ConcatAdapter(
             activeHeaderAdapter,
@@ -69,11 +86,13 @@ class DownloadsActivity :
         binding.rvDownloads.adapter = concatAdapter
     }
 
+    // Cài đặt các listener cho nút Xóa lịch sử và nút Tạm dừng tất cả
     private fun setupListeners() {
         binding.includedHeader.btnClearHistory.setOnClickListener { viewModel.clearHistory() }
         activeHeaderBinding.btnPauseAll.setOnClickListener { viewModel.togglePauseAll() }
     }
 
+    // Quan sát UI State bằng coroutines theo vòng đời (Lifecycle-aware)
     private fun observeUiState() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -82,8 +101,9 @@ class DownloadsActivity :
         }
     }
 
+    // Cập nhật toàn bộ giao diện dựa trên dữ liệu state nhận được từ ViewModel
     private fun renderUiState(state: DownloadsUiState) {
-        // Active list & controls
+        // Cập nhật danh sách và giao diện phần "Đang tải"
         activeAdapter.submitList(state.activeDownloads)
         val activeCount = state.activeDownloads.size
         val hasActive = activeCount > 0
@@ -98,7 +118,7 @@ class DownloadsActivity :
             }
         activeHeaderAdapter.isVisible = hasActive
 
-        // Completed list
+        // Cập nhật danh sách và giao diện phần "Đã tải xong"
         completedAdapter.submitList(state.completedDownloads)
         val completedCount = state.completedDownloads.size
         val hasCompleted = completedCount > 0
@@ -106,10 +126,10 @@ class DownloadsActivity :
         completedHeaderBinding.badgeCompletedCount.isVisible = hasCompleted
         completedHeaderAdapter.isVisible = hasCompleted
 
-        // Empty state view
+        // Hiển thị thông báo danh sách trống nếu không có bài viết nào
         binding.tvEmptyDownloads.isVisible = !hasActive && !hasCompleted
 
-        // Open article detail navigation
+        // Điều hướng sang màn hình đọc chi tiết bài viết khi có sự kiện mở bài
         state.openArticleEvent?.let { article ->
             val intent =
                 Intent(this, ArticleDetailActivity::class.java).apply {
@@ -119,7 +139,7 @@ class DownloadsActivity :
             viewModel.onOpenArticleEventHandled()
         }
 
-        // Storage Info Component
+        // Cập nhật thông số dung lượng lưu trữ và % thanh tiến trình trên Header xanh
         val usedGb = state.usedStorageGb
         val totalGb = state.totalStorageGb
         val availableGb = (totalGb - usedGb).coerceAtLeast(0.0)
@@ -131,7 +151,7 @@ class DownloadsActivity :
             pbStorage.progress = progressPercent
         }
 
-        // Toast feedback
+        // Hiển thị Toast phản hồi và xóa thông điệp sau khi hiển thị
         state.userMessage?.let { msg ->
             Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
             viewModel.clearUserMessage()
@@ -147,11 +167,13 @@ class DownloadsActivity :
         )
     }
 
+    // Adapter đơn giản biến một View đơn lẻ (như Header) thành một phần tử của ConcatAdapter
     private class SingleViewAdapter(private val view: View) :
         RecyclerView.Adapter<SingleViewAdapter.ViewHolder>() {
 
         class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView)
 
+        // Cờ điều khiển ẩn/hiện View: khi false thì getItemCount = 0 (ẩn hoàn toàn)
         var isVisible: Boolean = true
             set(value) {
                 if (field != value) {
