@@ -18,8 +18,6 @@ import com.example.newsapp.databinding.ItemDownloadHeaderActiveBinding
 import com.example.newsapp.databinding.ItemDownloadHeaderCompletedBinding
 import com.example.newsapp.ui.base.BaseActivity
 import com.example.newsapp.ui.detail.ArticleDetailActivity
-import com.example.newsapp.ui.main.MainActivity
-import com.example.newsapp.ui.settings.SettingsActivity
 import kotlinx.coroutines.launch
 
 // Activity quản lý màn hình tải xuống, kế thừa BaseActivity để tự động ẩn thanh hệ thống (Full screen)
@@ -160,27 +158,13 @@ class DownloadsActivity :
         }
     }
 
-    // Cài đặt sự kiện chuyển tab trên thanh Bottom Navigation
+    // Thiết lập thanh điều hướng 3 tab dùng chung (Downloads đang chọn), chạm lại sẽ cuộn về đầu danh sách
     private fun setupBottomNav() {
-        with(binding.includedBottomNav) {
-            // Chuyển về màn hình chính (MainActivity)
-            tabHome.setOnClickListener {
-                val intent =
-                    Intent(this@DownloadsActivity, MainActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-                    }
-                startActivity(intent)
-                finish()
-            }
-
-            // Cuộn mượt danh sách về đầu trang khi nhấn vào tab Downloads
-            tabDownloads.setOnClickListener { binding.rvDownloads.smoothScrollToPosition(0) }
-
-            // Hiển thị thông báo khi nhấn vào tab Cài đặt
-            tabSettings.setOnClickListener {
-                startActivity(Intent(this@DownloadsActivity, SettingsActivity::class.java))
-            }
-        }
+        setupMainBottomNavigation(
+            bottomNav = binding.includedBottomNav,
+            currentTab = BottomNavTab.DOWNLOADS,
+            onReselectCurrent = { binding.rvDownloads.smoothScrollToPosition(0) }
+        )
     }
 
     // Adapter đơn giản biến một View đơn lẻ (như Header) thành một phần tử của ConcatAdapter

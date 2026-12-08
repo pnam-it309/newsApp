@@ -7,13 +7,15 @@
     android:layout_height="match_parent"
     android:background="@color/settings_bg">
 
-    <!-- Top Header Bar -->
+    <!-- Thanh tiêu đề Cài đặt (co giãn chiều cao theo cỡ chữ) -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/headerSettings"
         android:layout_width="0dp"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
         android:background="@color/settings_card_bg"
         android:paddingHorizontal="8dp"
+        android:paddingVertical="8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -54,7 +56,7 @@
             app:layout_constraintStart_toStartOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Main Scrollable Settings Content -->
+    <!-- Vùng cuộn nội dung Cài đặt nằm phía trên thanh điều hướng cố định -->
     <ScrollView
         android:id="@+id/scrollSettings"
         android:layout_width="0dp"
@@ -62,7 +64,7 @@
         android:clipToPadding="false"
         android:fillViewport="true"
         android:overScrollMode="never"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/includedBottomNav"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerSettings">
@@ -787,10 +789,12 @@
                         app:layout_constraintStart_toEndOf="@id/boxMaxDownloadsIcon"
                         app:layout_constraintTop_toBottomOf="@id/tvMaxDownloadsTitle" />
 
+                    <!-- Nút chọn số tệp tải đồng thời (co giãn chiều cao theo cỡ chữ) -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/btnMaxDownloads"
                         android:layout_width="wrap_content"
-                        android:layout_height="34dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="34dp"
                         android:layout_marginEnd="16dp"
                         android:clickable="true"
                         android:focusable="true"
@@ -803,10 +807,12 @@
 
                         <LinearLayout
                             android:layout_width="wrap_content"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="34dp"
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
-                            android:paddingHorizontal="12dp">
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp">
 
                             <TextView
                                 android:id="@+id/tvMaxDownloadsValue"
@@ -1117,10 +1123,12 @@
                         app:layout_constraintStart_toEndOf="@id/boxVersionIcon"
                         app:layout_constraintTop_toBottomOf="@id/tvVersionTitle" />
 
+                    <!-- Nhãn hiển thị phiên bản ứng dụng (co giãn chiều cao theo cỡ chữ) -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/badgeVersion"
                         android:layout_width="wrap_content"
-                        android:layout_height="28dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="28dp"
                         android:layout_marginEnd="16dp"
                         app:cardBackgroundColor="@color/settings_pill_gray_bg"
                         app:cardCornerRadius="10dp"
@@ -1135,6 +1143,7 @@
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
                             android:paddingHorizontal="12dp"
+                            android:paddingVertical="4dp"
                             android:textColor="@color/settings_pill_gray_text"
                             android:textSize="12sp"
                             android:textStyle="bold"
@@ -1345,5 +1354,15 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
+
+    <!-- Thanh điều hướng 3 tab dùng chung để đứng yên khi chuyển Activity -->
+    <include
+        android:id="@+id/includedBottomNav"
+        layout="@layout/include_bottom_nav"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

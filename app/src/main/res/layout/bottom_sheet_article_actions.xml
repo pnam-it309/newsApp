@@ -334,12 +334,13 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Close Button -->
+    <!-- Nút đóng hộp thoại (co giãn chiều cao theo cỡ chữ) -->
     <Button
         android:id="@+id/btnModalClose"
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="0dp"
-        android:layout_height="48dp"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
         android:layout_marginTop="16dp"
         android:text="@string/modal_close"
         android:textColor="@color/text_secondary"

@@ -4,22 +4,25 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/bottomNavigation"
     android:layout_width="match_parent"
-    android:layout_height="64dp"
+    android:layout_height="wrap_content"
     android:minHeight="64dp"
     android:background="?attr/colorSurface"
     android:elevation="8dp">
 
+    <!-- Tab Trang chủ bên trái (co giãn chiều cao theo cỡ chữ) -->
     <LinearLayout
         android:id="@+id/btnNavHome"
         android:layout_width="0dp"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:paddingVertical="6dp"
         android:background="?android:attr/selectableItemBackground"
         android:clickable="true"
         android:focusable="true"
         android:gravity="center"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/btnNavSaved"
+        app:layout_constraintEnd_toStartOf="@id/btnNavDownloads"
         app:layout_constraintHorizontal_chainStyle="spread"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -43,42 +46,48 @@
             android:textStyle="bold" />
     </LinearLayout>
 
+    <!-- Tab Tải xuống nằm giữa -->
     <LinearLayout
-        android:id="@+id/btnNavSaved"
+        android:id="@+id/btnNavDownloads"
         android:layout_width="0dp"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:paddingVertical="6dp"
         android:background="?android:attr/selectableItemBackground"
         android:clickable="true"
         android:focusable="true"
         android:gravity="center"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/btnNavProfile"
+        app:layout_constraintEnd_toStartOf="@id/btnNavSettings"
         app:layout_constraintStart_toEndOf="@id/btnNavHome"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
-            android:id="@+id/imgNavSaved"
+            android:id="@+id/imgNavDownloads"
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:contentDescription="@string/nav_saved"
-            android:src="@drawable/ic_bookmark"
+            android:contentDescription="@string/nav_downloads"
+            android:src="@drawable/ic_download"
             app:tint="@color/text_muted" />
 
         <TextView
-            android:id="@+id/tvNavSaved"
+            android:id="@+id/tvNavDownloads"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="@string/nav_saved"
+            android:text="@string/nav_downloads"
             android:textColor="@color/text_muted"
             android:textSize="11sp" />
     </LinearLayout>
 
+    <!-- Tab Cài đặt bên phải -->
     <LinearLayout
-        android:id="@+id/btnNavProfile"
+        android:id="@+id/btnNavSettings"
         android:layout_width="0dp"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:paddingVertical="6dp"
         android:background="?android:attr/selectableItemBackground"
         android:clickable="true"
         android:focusable="true"
@@ -86,23 +95,23 @@
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/btnNavSaved"
+        app:layout_constraintStart_toEndOf="@id/btnNavDownloads"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
-            android:id="@+id/imgNavProfile"
+            android:id="@+id/imgNavSettings"
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:contentDescription="@string/nav_profile"
-            android:src="@android:drawable/ic_menu_myplaces"
+            android:contentDescription="@string/nav_settings"
+            android:src="@android:drawable/ic_menu_manage"
             app:tint="@color/text_muted" />
 
         <TextView
-            android:id="@+id/tvNavProfile"
+            android:id="@+id/tvNavSettings"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="@string/nav_profile"
+            android:text="@string/nav_settings"
             android:textColor="@color/text_muted"
             android:textSize="11sp" />
     </LinearLayout>

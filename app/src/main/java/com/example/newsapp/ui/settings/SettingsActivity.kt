@@ -15,6 +15,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.newsapp.R
 import com.example.newsapp.databinding.ActivitySettingsBinding
 import com.example.newsapp.ui.base.BaseActivity
+import com.example.newsapp.ui.main.MainActivity
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.switchmaterial.SwitchMaterial
@@ -33,6 +34,12 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(ActivitySettingsB
 
         styleSwitches()
         setupListeners()
+        // Thiết lập thanh điều hướng 3 tab dùng chung (Settings đang chọn), chạm lại cuộn lên đầu trang
+        setupMainBottomNavigation(
+            bottomNav = binding.includedBottomNav,
+            currentTab = BottomNavTab.SETTINGS,
+            onReselectCurrent = { binding.scrollSettings.smoothScrollTo(0, 0) }
+        )
         observeUiState()
     }
 
@@ -63,7 +70,8 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(ActivitySettingsB
     // Đăng ký toàn bộ sự kiện tương tác người dùng trên màn hình Settings
     private fun setupListeners() {
         with(binding) {
-            btnBack.setOnClickListener { finish() }
+            // Nút quay lại trên thanh tiêu đề chuyển thẳng về Trang chủ không hiệu ứng trượt
+            btnBack.setOnClickListener { navigateToTabActivity(MainActivity::class.java) }
 
             // Chọn chế độ giao diện (Light / Dark / System)
             cardThemeLight.setOnClickListener { viewModel.onThemeSelected(AppThemeMode.LIGHT) }
