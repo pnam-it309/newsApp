@@ -18,8 +18,6 @@ import com.example.newsapp.databinding.ItemDownloadHeaderActiveBinding
 import com.example.newsapp.databinding.ItemDownloadHeaderCompletedBinding
 import com.example.newsapp.ui.base.BaseActivity
 import com.example.newsapp.ui.detail.ArticleDetailActivity
-import com.example.newsapp.ui.main.MainActivity
-import com.example.newsapp.ui.settings.SettingsActivity
 import kotlinx.coroutines.launch
 
 class DownloadsActivity :
@@ -140,24 +138,13 @@ class DownloadsActivity :
         }
     }
 
+    // Thiết lập thanh điều hướng 3 tab dùng chung (Downloads đang chọn), chạm lại sẽ cuộn về đầu danh sách
     private fun setupBottomNav() {
-        with(binding.includedBottomNav) {
-            tabHome.setOnClickListener {
-                val intent =
-                    Intent(this@DownloadsActivity, MainActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-                    }
-                startActivity(intent)
-                finish()
-            }
-
-            tabDownloads.setOnClickListener { binding.rvDownloads.smoothScrollToPosition(0) }
-
-            // Bấm tab Settings: mở màn hình Cài đặt (SettingsActivity)
-            tabSettings.setOnClickListener {
-                startActivity(Intent(this@DownloadsActivity, SettingsActivity::class.java))
-            }
-        }
+        setupMainBottomNavigation(
+            bottomNav = binding.includedBottomNav,
+            currentTab = BottomNavTab.DOWNLOADS,
+            onReselectCurrent = { binding.rvDownloads.smoothScrollToPosition(0) }
+        )
     }
 
     private class SingleViewAdapter(private val view: View) :

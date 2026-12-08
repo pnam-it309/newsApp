@@ -18,10 +18,8 @@ import com.example.newsapp.databinding.ActivityHomeBinding
 import com.example.newsapp.ui.adapter.NewsAdapter
 import com.example.newsapp.ui.base.BaseActivity
 import com.example.newsapp.ui.detail.ArticleDetailActivity
-import com.example.newsapp.ui.downloads.DownloadsActivity
 import com.example.newsapp.ui.entity.Article
 import com.example.newsapp.ui.settings.AppThemeMode
-import com.example.newsapp.ui.settings.SettingsActivity
 import com.example.newsapp.ui.settings.SettingsRepositoryImpl
 import kotlinx.coroutines.launch
 
@@ -174,15 +172,11 @@ class MainActivity : BaseActivity<ActivityHomeBinding>(ActivityHomeBinding::infl
         }
     }
 
+    // Thiết lập thanh điều hướng 3 tab dùng chung (Home đang chọn), chuyển Activity không trượt thanh tab
     private fun setupBottomNavigation() {
-        with(binding.includedBottomNav) {
-            btnNavSaved.setOnClickListener {
-                startActivity(Intent(this@MainActivity, DownloadsActivity::class.java))
-            }
-            // Mở màn hình Cài đặt (SettingsActivity)
-            btnNavProfile.setOnClickListener {
-                startActivity(Intent(this@MainActivity, SettingsActivity::class.java))
-            }
-        }
+        setupMainBottomNavigation(
+            bottomNav = binding.includedBottomNav,
+            currentTab = BottomNavTab.HOME
+        )
     }
 }

@@ -130,13 +130,16 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/imgActiveThumb" />
 
-        <!-- Pause / Resume Button -->
+        <!-- Nút Tạm dừng / Tiếp tục (co giãn chiều cao theo cỡ chữ) -->
         <LinearLayout
             android:id="@+id/btnPauseItem"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="wrap_content"
+            android:minHeight="36dp"
             android:layout_marginTop="12dp"
             android:layout_marginEnd="6dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
             android:background="@drawable/bg_rounded_circle"
             android:backgroundTint="@color/download_btn_pause_bg"
             android:clickable="true"
@@ -166,13 +169,16 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Cancel Button -->
+        <!-- Nút Hủy tải xuống (co giãn chiều cao theo cỡ chữ) -->
         <LinearLayout
             android:id="@+id/btnCancelItem"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="wrap_content"
+            android:minHeight="36dp"
             android:layout_marginStart="6dp"
             android:layout_marginTop="12dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
             android:background="@drawable/bg_rounded_circle"
             android:backgroundTint="@color/download_btn_cancel_bg"
             android:clickable="true"

@@ -63,6 +63,7 @@
             app:layout_constraintStart_toEndOf="@id/frameCompletedThumb"
             app:layout_constraintTop_toTopOf="@id/frameCompletedThumb" />
 
+        <!-- Hàng thông tin phụ (định dạng, dung lượng, thời gian) ràng buộc đáy để không tràn thẻ -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -70,6 +71,7 @@
             android:layout_marginTop="4dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/btnMoreCompleted"
             app:layout_constraintStart_toEndOf="@id/frameCompletedThumb"
             app:layout_constraintTop_toBottomOf="@id/tvCompletedTitle">
@@ -96,11 +98,15 @@
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp" />
 
+            <!-- Thời gian tải xong: dùng weight và ellipsize để không tràn trên màn nhỏ -->
             <TextView
                 android:id="@+id/tvCompletedTime"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
                 tools:text="• Today, 10:42 AM"
                 android:textColor="@color/text_muted"
                 android:textSize="11sp" />

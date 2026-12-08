@@ -10,35 +10,41 @@
     android:paddingTop="20dp"
     android:paddingBottom="24dp">
 
+    <!-- Tiêu đề màn Tải xuống: dùng 0dp và ràng buộc tới nút Xóa để không đè chữ trên màn nhỏ -->
     <TextView
         android:id="@+id/tvHeaderSubtitle"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
         android:letterSpacing="0.08"
         android:text="@string/downloads_media_library"
         android:textColor="@color/download_header_subtitle"
         android:textSize="11sp"
         android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/btnClearHistory"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/tvHeaderTitle"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
+        android:layout_marginEnd="12dp"
         android:text="@string/downloads_title"
         android:textColor="@color/white"
         android:textSize="28sp"
         android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/btnClearHistory"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvHeaderSubtitle" />
 
-    <!-- Clear History Button -->
+    <!-- Nút xóa lịch sử: co giãn chiều cao theo cỡ chữ -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/btnClearHistory"
         android:layout_width="wrap_content"
-        android:layout_height="36dp"
+        android:layout_height="wrap_content"
+        android:minHeight="36dp"
         android:clickable="true"
         android:focusable="true"
         app:cardBackgroundColor="#224D38"
@@ -52,10 +58,12 @@
 
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="36dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="12dp">
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp">
 
             <ImageView
                 android:layout_width="16dp"
@@ -169,15 +177,18 @@
                 app:layout_constraintStart_toEndOf="@id/boxStorageIcon"
                 app:layout_constraintTop_toBottomOf="@id/pbStorage" />
 
+            <!-- Loại lưu trữ: dùng 0dp và ràng buộc tới dung lượng còn trống để tránh đè chữ -->
             <TextView
                 android:id="@+id/tvStorageType"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
+                android:layout_marginEnd="8dp"
                 android:text="@string/downloads_storage_type"
                 android:textColor="@color/download_header_subtitle"
                 android:textSize="11sp"
                 app:layout_constraintBottom_toBottomOf="@id/dotDownloadsIndicator"
+                app:layout_constraintEnd_toStartOf="@id/tvStorageAvailable"
                 app:layout_constraintStart_toEndOf="@id/dotDownloadsIndicator"
                 app:layout_constraintTop_toTopOf="@id/dotDownloadsIndicator" />
 
